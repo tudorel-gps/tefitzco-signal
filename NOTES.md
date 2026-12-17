@@ -38,21 +38,43 @@ memory of this one.
 
 ## Never verified with a real file
 
-**All oscilloscope CSV fixtures are written by hand from the public format
-descriptions and are not real captures.** Rigol, Siglent, Tektronix, Keysight
-and Owon importers are covered by those synthetic fixtures only. The WAV tests
-use WAV files generated in the test itself, not recordings.
+The **Siglent, Tektronix, Keysight and Owon** importers are covered by
+hand-written fixtures only; no real capture from those vendors has been tried
+yet.
+
+Rigol **was** checked against real captures from the public
+`scottprahl/RigolWFM` repository (DS2072A-1.csv, DS1042C-A.csv):
+`DS2072A-1` (1400 samples, `X,CH1,CH2,Start,Increment`) parsed as 2 channels at
+200 kHz with the time axis rebuilt from Start/Increment; `DS1042C-A`
+(524288 samples, 10 MB) parsed in ~0.5 s at 20 MHz, with the uniform time base
+recovered from timestamps printed with only three significant digits. Vendor
+detection stays "generic" for these files because they contain no vendor name.
+
+The WAV importer was also checked in the browser with a real stereo file
+(`rafaelreis-hotmart/Audio-Sample-files/sample.wav`, 16 kHz, 234801 samples).
 
 If a real capture fails, add it (or an anonymised excerpt) under
 `tests/fixtures/oscilloscopes/` with a test.
 
 ## Not tested at all
 
-- Firefox and Safari (only the Chrome-family browser available here).
-- Phones and tablets (layout is responsive but was not checked on a device).
+- Real oscilloscope hardware and real vendor exports for Siglent, Tektronix,
+  Keysight and Owon.
+- Real phones and tablets: the layout was checked with a Playwright mobile
+  viewport (390x844, touch), not on a device.
 - Very large WAV files (> 100 MB).
-- PNG/SVG/PDF downloads in a real browser (the spec renderers are unit-tested;
-  the PNG path uses `canvas.toBlob`).
+- The file actually landing on disk from the download buttons. The generated
+  payloads were captured and validated in the browser (PNG signature, SVG
+  markup, `%PDF-1.4`, Tefitzco CSV, Markdown), but downloads did not appear in
+  the user's Downloads folder during the automated check.
+
+## Browser support
+
+Checked with Playwright against the deployed build: Chrome (desktop),
+Chrome mobile emulation 390x844, Firefox and WebKit (the Safari engine). All
+four load the app, fill the measurement table, compute the spectrum and draw
+the canvas with **no console errors** and no horizontal overflow.
+
 
 ## Performance
 
@@ -92,7 +114,7 @@ If a real capture fails, add it (or an anonymised excerpt) under
 
 ## Possible next steps
 
-- Verify the importers against real scope files and add fixtures.
+- Verify the Siglent, Tektronix, Keysight and Owon importers against real scope files and add fixtures.
 - Spectrogram SVG/PDF export.
 - Streaming CSV export through the File System Access API.
-- Browser/device pass on Firefox, Safari and a phone.
+- A pass on a real phone/tablet and with real oscilloscope hardware.
