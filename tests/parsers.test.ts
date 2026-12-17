@@ -4,6 +4,7 @@ import siglent from './fixtures/oscilloscopes/siglent.csv?raw';
 import tektronix from './fixtures/oscilloscopes/tektronix.csv?raw';
 import keysight from './fixtures/oscilloscopes/keysight.csv?raw';
 import owon from './fixtures/oscilloscopes/owon.csv?raw';
+import rigolDs2000 from './fixtures/oscilloscopes/rigol-ds2000.csv?raw';
 import generic from './fixtures/oscilloscopes/generic.csv?raw';
 import { detectVendor, parseCsvWaveform } from '../src/lib/parsers/csv-import';
 import { generateExample } from '../src/lib/examples';
@@ -35,8 +36,20 @@ describe('oscilloscope CSV parsers', () => {
     });
   }
 
-  it('parses a generic CSV with decimal comma and mixed units', () => {
-    expect(detectVendor(generic, 'generic.csv')).toBe('generic');
+  it('parses a Rigol DS2000 export with Start/Increment and no time column', () => {
+    const text = rigolDs2000;
+    const { waveform } = parseCsvWaveform(text, 'rigol-ds2000.csv');
+    expect(waveform.channels).toHaveLength(2);
+    expect(waveform.channels[0].samples).toHaveLength(6);
+    expect(waveform.time.kind).toBe('uniform');
+    const tb = waveform.time as { kind: 'uniform'; t0: number; dt: number };
+    expect(tb.t0).toBeCloseTo(-3.5e-3, 9);
+    expect(tb.dt).toBeCloseTo(5e-6, 12);
+    expect(waveform.sampleRate).toBeCloseTo(200_000, 3);
+    expect(waveform.channels[0].samples[0]).toBeCloseTo(0.024, 6);
+  });
+
+  it('parses a generic CSV with decimal comma and mixed units', () => {    expect(detectVendor(generic, 'generic.csv')).toBe('generic');
     const { waveform } = parseCsvWaveform(generic, 'generic.csv');
     expect(waveform.channels).toHaveLength(2);
     expect(waveform.channels[0].unit).toBe('V');

@@ -33,6 +33,8 @@ export interface CsvScan {
   columns: number;
   /** Per-column: numeric values seen in the data prefix. */
   numeric: boolean[];
+  /** Per-column: prefix values are all equal (metadata, not a signal). */
+  constant: boolean[];
   /** Per-column: prefix values are strictly increasing. */
   monotonic: boolean[];
   /** True when the time column looks monotonically increasing. */
@@ -417,6 +419,7 @@ export function scanCsv(text: string, opts: { maxPreview?: number; delimiter?: s
   }
   for (let c = 0; c < columns; c++) decimalComma.push(colComma[c] > 0 && colDot[c] === 0);
   const numeric = colNumeric.map((n) => n > 0);
+  const constant = colValues.map((vals) => vals.length >= 3 && vals.every((v) => v === vals[0]));
   const monotonic = colValues.map((vals) => {
     if (vals.length < 3) return false;
     for (let i = 1; i < vals.length; i++) if (!(vals[i] > vals[i - 1])) return false;
@@ -440,6 +443,7 @@ export function scanCsv(text: string, opts: { maxPreview?: number; delimiter?: s
     kinds,
     columns,
     numeric,
+    constant,
     monotonic,
     timeMonotonic,
     lineCount: countLines(text),

@@ -47,14 +47,28 @@ export function timeArray(time: TimeBase): Float64Array {
 export function makeTimeBase(times: Float64Array): TimeBase {
   const n = times.length;
   if (n < 2) return { kind: 'uniform', t0: times[0] ?? 0, dt: 0, n };
-  const dt = (times[n - 1] - times[0]) / (n - 1);
+  const span = times[n - 1] - times[0];
+  const dt = span / (n - 1);
   const tol = Math.max(Math.abs(dt) * 1e-6, 1e-15);
+  let mismatches = 0;
   for (let i = 1; i < n; i++) {
-    if (Math.abs(times[i] - times[i - 1] - dt) > tol) {
-      return { kind: 'explicit', t: times };
-    }
+    if (Math.abs(times[i] - times[i - 1] - dt) > tol) mismatches++;
   }
-  return { kind: 'uniform', t0: times[0], dt, n };
+  if (mismatches === 0) return { kind: 'uniform', t0: times[0], dt, n };
+  // Oscilloscope exports often print timestamps with only a few significant
+  // digits, so many consecutive samples share one timestamp. If the sequence
+  // never goes backwards and repeats a lot, the sampling really is uniform.
+  let nonDecreasing = true;
+  let repeats = 0;
+  for (let i = 1; i < n; i++) {
+    if (times[i] < times[i - 1]) {
+      nonDecreasing = false;
+      break;
+    }
+    if (times[i] === times[i - 1]) repeats++;
+  }
+  if (nonDecreasing && span > 0 && repeats > n * 0.2) return { kind: 'uniform', t0: times[0], dt, n };
+  return { kind: 'explicit', t: times };
 }
 
 export function sampleRateOf(time: TimeBase): number | null {

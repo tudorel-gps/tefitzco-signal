@@ -3,6 +3,7 @@ import {
   CsvSelection,
   forEachLineRange,
   parseNumberRange,
+  parseNumberStr,
   sampleLines,
   scanCsv,
   splitRanges,
@@ -72,13 +73,28 @@ function pickTimeColumn(scan: CsvScan, explicit?: number | null): number | null 
   return null;
 }
 
-function pickChannelColumns(scan: CsvScan, timeColumn: number, explicit?: number[]): number[] {
+function pickChannelColumns(scan: CsvScan, timeColumn: number, explicit?: number[], exclude: number[] = []): number[] {
   if (explicit && explicit.length) return explicit;
   const out: number[] = [];
+  const skipped: number[] = [];
   for (let c = 0; c < scan.columns; c++) {
-    if (c === timeColumn || !scan.numeric[c]) continue;
+    if (c === timeColumn || exclude.includes(c) || !scan.numeric[c]) continue;
     if (scan.kinds[c] === 'index') continue;
+    // Extra time columns (alternate trigger exports) are not voltage channels.
+    if (scan.units[c].kind === 'time') {
+      skipped.push(c);
+      continue;
+    }
+    // Constant columns are metadata (Start, Increment, offsets...), not signals.
+    if (scan.constant[c]) {
+      skipped.push(c);
+      continue;
+    }
     out.push(c);
+  }
+  if (!out.length) {
+    // Do not leave the user with nothing: fall back to the skipped numeric ones.
+    for (const c of skipped) if (c !== timeColumn) out.push(c);
   }
   return out;
 }
@@ -148,20 +164,40 @@ export function parseCsvWaveform(text: string, fileName = '', opts: CsvImportOpt
   const scan = scanCsv(text, { delimiter: opts.delimiter });
   const vendor = opts.formatHint ?? detectVendor(text, fileName);
   const warnings: string[] = [];
-  const timeColumn = pickTimeColumn(scan, opts.timeColumn);
-  const channelColumns = timeColumn === null ? [] : pickChannelColumns(scan, timeColumn, opts.channelColumns);
-  if (timeColumn === null || channelColumns.length === 0) {
-    throw new NeedsColumnSelection(scan);
-  }
-
   const headerRow = opts.headerRow !== undefined ? opts.headerRow : scan.headerRow;
   const unitRow = opts.unitRow !== undefined ? opts.unitRow : scan.unitRow;
   const dataStart = Math.max(0, (unitRow ?? headerRow ?? -1) + 1);
   const delimiter = opts.delimiter ?? scan.delimiter;
   const decimalComma = opts.decimalComma ?? scan.decimalComma;
+  const header = headerRow !== null ? (scan.preview[headerRow] ?? []) : [];
+  const metaColumns: number[] = [];
+  const startCol = header.findIndex((h) => /^start$/i.test(h.trim()));
+  const incCol = header.findIndex((h) => /^(increment|delta|sample interval)$/i.test(h.trim()));
+  let synthStart: number | null = null;
+  let synthInc: number | null = null;
+  if (startCol >= 0 && incCol >= 0) {
+    metaColumns.push(startCol, incCol);
+    for (let r = dataStart; r < Math.min(scan.preview.length, dataStart + 20); r++) {
+      const sv = scan.preview[r]?.[startCol];
+      const iv = scan.preview[r]?.[incCol];
+      if (!sv || !iv) continue;
+      const sn = parseNumberStr(sv);
+      const inum = parseNumberStr(iv);
+      if (sn !== null && inum !== null) {
+        synthStart = sn;
+        synthInc = inum;
+        break;
+      }
+    }
+  }
+  const timeColumn = pickTimeColumn(scan, opts.timeColumn);
+  const channelColumns = timeColumn === null ? [] : pickChannelColumns(scan, timeColumn, opts.channelColumns, metaColumns);
+  if (timeColumn === null || channelColumns.length === 0) {
+    throw new NeedsColumnSelection(scan);
+  }
   const timeUnit = scan.units[timeColumn];
   const timeScale = timeUnit.kind === 'time' ? timeUnit.scale : 1;
-  const header = headerRow !== null ? (scan.preview[headerRow] ?? []) : [];
+  if (synthInc !== null) warnings.push('time-from-start-increment');
 
   const channelMeta = channelColumns.map((c, i) => {
     const u = scan.units[c];
@@ -205,7 +241,7 @@ export function parseCsvWaveform(text: string, fileName = '', opts: CsvImportOpt
     });
     if (!any) return;
     if (count >= capacity) grow();
-    time[count] = tRaw * timeScale;
+    time[count] = synthInc !== null ? synthStart! + count * synthInc : tRaw * timeScale;
     for (let i = 0; i < values.length; i++) {
       channels[i][count] = (values[i] ?? 0) * channelMeta[i].scale;
     }

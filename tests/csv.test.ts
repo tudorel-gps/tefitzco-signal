@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classifyHeader, detectDelimiter, extractUnit, parseNumberStr, splitLine } from '../src/lib/csv';
 import { formatSi, parseSi, siScale } from '../src/lib/si';
+import { makeTimeBase } from '../src/lib/types';
 
 describe('delimited text helpers', () => {
   it('detects the delimiter', () => {
@@ -41,8 +42,23 @@ describe('delimited text helpers', () => {
   });
 });
 
-describe('SI formatting', () => {
-  it('scales by engineering prefixes', () => {
+describe('time base', () => {
+  it('recognises uniform sampling from coarsely printed timestamps', () => {
+    const n = 10_000;
+    const dt = 50e-9;
+    const grid = 1e-5; // the scope prints fewer digits than the sample interval
+    const times = new Float64Array(n);
+    for (let i = 0; i < n; i++) times[i] = Math.round((i * dt) / grid) * grid;
+    let repeats = 0;
+    for (let i = 1; i < n; i++) if (times[i] === times[i - 1]) repeats++;
+    expect(repeats).toBeGreaterThan(n * 0.2);
+    const tb = makeTimeBase(times);
+    expect(tb.kind).toBe('uniform');
+    if (tb.kind === 'uniform') expect(Math.abs(tb.dt - dt) / dt).toBeLessThan(1e-3);
+  });
+});
+
+describe('SI formatting', () => {  it('scales by engineering prefixes', () => {
     expect(siScale(0.001234)).toMatchObject({ prefix: 'm' });
     expect(formatSi(0.001234, 'V')).toBe('1.234 mV');
     expect(formatSi(1234, 'Hz')).toBe('1.234 kHz');
