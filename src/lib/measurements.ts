@@ -297,6 +297,10 @@ export function fitSinusoid(
   const n = Math.min(count, samples.length);
   const fitAt = (f: number) => {
     const w = (2 * Math.PI * f) / sampleRate;
+    const cw = Math.cos(w);
+    const sw = Math.sin(w);
+    let c = 1;
+    let s = 0;
     let cc = 0;
     let ss = 0;
     let cs = 0;
@@ -304,8 +308,6 @@ export function fitSinusoid(
     let xs = 0;
     let xx = 0;
     for (let i = 0; i < n; i++) {
-      const c = Math.cos(w * i);
-      const s = Math.sin(w * i);
       const x = samples[i];
       cc += c * c;
       ss += s * s;
@@ -313,6 +315,15 @@ export function fitSinusoid(
       xc += x * c;
       xs += x * s;
       xx += x * x;
+      if ((i & 4095) === 4095) {
+        const a = w * (i + 1);
+        c = Math.cos(a);
+        s = Math.sin(a);
+      } else {
+        const nc = c * cw - s * sw;
+        s = s * cw + c * sw;
+        c = nc;
+      }
     }
     const det = cc * ss - cs * cs;
     if (Math.abs(det) < 1e-12) return { f, amp: 0, phase: 0, res: Infinity };
