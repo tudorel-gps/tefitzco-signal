@@ -52,6 +52,11 @@ export function detectVendor(text: string, fileName = ''): VendorId {
   if (/TEKTRONIX/.test(head + name)) return 'tektronix';
   if (/KEYSIGHT|AGILENT|INFINIIVISION/.test(head)) return 'keysight';
   if (/OWON/.test(head + name)) return 'owon';
+  // Real exports often name only the model ("Model,MDO34"). Check that line
+  // before the preamble structure, which several vendors share.
+  const model = head.match(/^"?MODEL[^,;:\r\n]*[,;:]\s*"?([A-Z]+)-?\d/m)?.[1];
+  if (model === 'SDS') return 'siglent';
+  if (model && ['MDO', 'DPO', 'TDS', 'TBS'].includes(model)) return 'tektronix';
   // Structural / model-number fallbacks.
   if (/RECORD LENGTH/.test(head) && /SAMPLE RATE/.test(head)) return 'tektronix';
   if (/SAMPLE INTERVAL/.test(head)) return 'keysight';

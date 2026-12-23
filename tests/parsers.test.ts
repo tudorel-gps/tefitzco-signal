@@ -6,6 +6,8 @@ import keysight from './fixtures/oscilloscopes/keysight.csv?raw';
 import owon from './fixtures/oscilloscopes/owon.csv?raw';
 import rigolDs2000 from './fixtures/oscilloscopes/rigol-ds2000.csv?raw';
 import generic from './fixtures/oscilloscopes/generic.csv?raw';
+import siglentReal from './fixtures/oscilloscopes/siglent-sds1104x-e.csv?raw';
+import tektronixReal from './fixtures/oscilloscopes/tektronix-mdo34.csv?raw';
 import { detectVendor, parseCsvWaveform } from '../src/lib/parsers/csv-import';
 import { generateExample } from '../src/lib/examples';
 import { toTefitzcoCsv } from '../src/lib/export/csv';
@@ -35,6 +37,28 @@ describe('oscilloscope CSV parsers', () => {
       expect(waveform.channels[1].samples[5]).toBeCloseTo(-0.1, 6);
     });
   }
+
+  it('parses a real Siglent SDS1104X-E capture', () => {
+    const { waveform, vendor } = parseCsvWaveform(siglentReal, 'capture.csv');
+    expect(vendor).toBe('siglent');
+    expect(waveform.channels.map((c) => [c.id, c.unit, c.samples.length])).toEqual([['CH1', 'V', 40]]);
+    expect(waveform.sampleRate! / 1e6).toBeCloseTo(1, 6);
+    expect(timeArray(waveform.time)[0]).toBeCloseTo(-4.7e-4, 9);
+    expect(waveform.channels[0].samples[4]).toBeCloseTo(0.12, 6);
+  });
+
+  it('parses a real Tektronix MDO34 capture', () => {
+    const { waveform, vendor } = parseCsvWaveform(tektronixReal, 'capture.csv');
+    expect(vendor).toBe('tektronix');
+    expect(waveform.channels.map((c) => [c.id, c.unit, c.samples.length])).toEqual([['CH1', 'V', 10]]);
+    expect(waveform.sampleRate! / 1e6).toBeCloseTo(5, 6);
+    expect(waveform.channels[0].samples[1]).toBeCloseTo(14.6, 5);
+  });
+
+  it('does not take a column name for an oscilloscope model', () => {
+    expect(detectVendor('time,SDS011_PM25\n0,1\n1,2\n')).toBe('generic');
+    expect(detectVendor('time,TDS500\n0,1\n1,2\n')).toBe('generic');
+  });
 
   it('parses a Rigol DS2000 export with Start/Increment and no time column', () => {
     const text = rigolDs2000;
