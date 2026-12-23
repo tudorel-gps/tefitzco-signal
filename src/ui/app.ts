@@ -16,17 +16,11 @@ import type { WorkerTask } from '../workers/protocol';
 import { clear, downloadBlob, downloadText, el } from './dom';
 import { getLang, Lang, setLang, t } from './i18n';
 import { specToPngBlob } from './plot-canvas';
+import { FAMILY_LINKS } from './links';
 import { SpectrogramView } from './spectrogram-view';
 import { SpectrumChart } from './spectrum-chart';
 import { CHANNEL_COLORS, ChartReadout, TimeChart } from './time-chart';
 import { AnalysisWorkerClient, WorkerTaskError, WorkerUnavailable } from './worker-client';
-
-export const FAMILY_LINKS = {
-  plot: 'https://tefitzco.com/plot',
-  lab: 'https://tefitzco.com/lab',
-  calc: 'https://tefitzco.com/calc',
-  filters: 'https://tefitzco.com/filters',
-};
 
 type TabId = 'time' | 'spectrum' | 'spectrogram' | 'filter';
 
