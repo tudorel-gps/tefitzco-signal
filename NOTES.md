@@ -38,9 +38,19 @@ memory of this one.
 
 ## Never verified with a real file
 
-The **Siglent, Tektronix, Keysight and Owon** importers are covered by
-hand-written fixtures only; no real capture from those vendors has been tried
-yet.
+The **Keysight and Owon** importers are covered by hand-written fixtures only;
+no real capture from those vendors has been tried yet.
+
+Siglent and Tektronix **were** checked against one real capture each, both from
+MIT-licensed repositories. Excerpts are in `tests/fixtures/oscilloscopes/`:
+
+- `siglent-sds1104x-e.csv`: `tek0003CH1.csv` (10000 samples, 1 MHz) from
+  `hightechlog/fy2300-feeltech-waveform-tools` (© 2026 Luis Alberto Castellanos
+  Rivera), with the serial number removed.
+- `tektronix-mdo34.csv`: `samplefiles/out2_CH1.csv` from
+  `dnsbob/oscilloscope-csv-processing` (© 2023 Robert E Harold).
+
+Neither file contains the vendor's name, only the model.
 
 Rigol **was** checked against real captures from the public
 `scottprahl/RigolWFM` repository (DS2072A-1.csv, DS1042C-A.csv):
@@ -58,8 +68,7 @@ If a real capture fails, add it (or an anonymised excerpt) under
 
 ## Not tested at all
 
-- Real oscilloscope hardware and real vendor exports for Siglent, Tektronix,
-  Keysight and Owon.
+- Real oscilloscope hardware, and real vendor exports for Keysight and Owon.
 - Real phones and tablets: the layout was checked with a Playwright mobile
   viewport (390x844, touch), not on a device.
 - Very large WAV files (> 100 MB).
@@ -114,7 +123,7 @@ the canvas with **no console errors** and no horizontal overflow.
 
 ## Possible next steps
 
-- Verify the Siglent, Tektronix, Keysight and Owon importers against real scope files and add fixtures.
+- Verify the Keysight and Owon importers against real scope files and add fixtures.
 - Spectrogram SVG/PDF export.
 - Streaming CSV export through the File System Access API.
 - A pass on a real phone/tablet and with real oscilloscope hardware.
