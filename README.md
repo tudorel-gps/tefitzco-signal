@@ -4,14 +4,18 @@
 
 Free, open source and private: it runs entirely in your browser. No tracking, no cookies, no external resources, and your files never leave your machine.
 
+Live version: **<https://tefitzco-signal.pages.dev>**
+
+Part of the [Tefitzco tools](https://github.com/tudorel-gps/tefitzco-hub).
+
 ## What it does not do
 
 SIGNAL is one tool in the Tefitzco family, and it deliberately stays in its lane:
 
-- **No simulations** - that is [Plot](https://tefitzco.com/plot).
-- **No regressions on measurement tables** - that is [Lab](https://tefitzco.com/lab).
-- **No formula calculations with units** - that is [Calc](https://tefitzco.com/calc).
-- **No analogue filter design** - that is [Filters](https://tefitzco.com/filters).
+- **No simulations** - that is [Plot](https://plot.tefitzco.com).
+- **No regressions on measurement tables** - that is [Lab](https://lab.tefitzco.com).
+- **No formula calculations with units** - that is [Calc](https://calc.tefitzco.com).
+- **No analogue filter design** - that is [Filters](https://filters.tefitzco.com).
 
 ## Features
 
@@ -86,10 +90,10 @@ The Tefitzco tools chain together:
 
 **Filters** (analogue filter design) → **Plot** (LTspice simulation plots) → **SIGNAL** (measured waveforms) → **Lab** (measurement tables and fits) → **Calc** (engineering calculations)
 
-- [Plot](https://tefitzco.com/plot) - LTspice `.raw` files to report-ready plots.
-- [Lab](https://tefitzco.com/lab) - measurement tables, regressions and graph paper.
-- [Calc](https://tefitzco.com/calc) - engineering calculation notebook with units.
-- [Filters](https://tefitzco.com/filters) - RC/RL/RLC and Sallen-Key filter design.
+- [Plot](https://plot.tefitzco.com) - LTspice `.raw` files to report-ready plots.
+- [Lab](https://lab.tefitzco.com) - measurement tables, regressions and graph paper.
+- [Calc](https://calc.tefitzco.com) - engineering calculation notebook with units.
+- [Filters](https://filters.tefitzco.com) - RC/RL/RLC and Sallen-Key filter design.
 
 ## Contributing
 
