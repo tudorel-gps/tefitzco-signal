@@ -3,6 +3,13 @@
 All notable changes to Tefitzco SIGNAL. The format follows Keep a Changelog
 and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Fixed
+
+- The header links to Plot, Lab, Calc and Filters led to pages that do not
+  exist; they now open the tools.
+
 ## [0.4.0] - 2026-12-13
 
 ### Added

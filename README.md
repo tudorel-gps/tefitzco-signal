@@ -6,7 +6,7 @@ Free, open source and private: it runs entirely in your browser. No tracking, no
 
 Live version: **<https://tefitzco-signal.pages.dev>**
 
-Part of the [Tefitzco tools](https://github.com/tudorel-gps/tefitzco-hub).
+Part of the [Tefitzco tools](https://tefitzco.com).
 
 ## What it does not do
 
