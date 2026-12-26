@@ -102,7 +102,7 @@ the canvas with **no console errors** and no horizontal overflow.
 - `tool-template` and `tefitzco-calc/docs/CSV-FORMAT.md` were **not present**
   in the workspace of this session. The project was therefore built from
   scratch following the family conventions described in the brief
-  (Vite/TS/Vitest, EN/RO, light/dark, MIT, strict CSP, no tracking). The CSV
+  (Vite/TS/Vitest, EN/RO, light/dark, MIT, strict CSP). The CSV
   format implemented here is documented in `docs/CSV-FORMAT.md`; align it with
   the canonical Calc document when it is available.
 - Zero-phase filtering halves the effective bandwidth (the -3 dB point of a

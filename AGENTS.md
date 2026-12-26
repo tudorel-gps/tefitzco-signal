@@ -49,7 +49,9 @@ public/_headers     strict CSP (Netlify/Cloudflare Pages style)
 ## Conventions
 
 - No external resources at runtime: no CDN fonts, scripts, images or analytics.
-  Everything is bundled. Keep `public/_headers` in sync if anything changes.
+  The one exception is Tefitzco's own cookieless tefitzco-track script
+  (`https://track.tefitzco.com/t.js`); keep `public/privacy.html` accurate.
+  Everything else is bundled. Keep `public/_headers` in sync if anything changes.
 - All heavy work (CSV parse, FFT, filtering, STFT, measurements) goes through
   the worker protocol in `src/workers/protocol.ts`; every call has a main-thread
   fallback in `src/ui/app.ts` so tests and unsupported browsers still work.

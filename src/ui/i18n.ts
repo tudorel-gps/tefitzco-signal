@@ -117,7 +117,8 @@ const en: Record<string, string> = {
   'ui.badFileType': 'Unsupported file type. Use CSV, TXT or WAV.',
   'ui.filterApplied': 'Filter applied.',
   'ui.footer':
-    'Tefitzco SIGNAL · MIT · runs entirely in your browser · no tracking, no cookies, no external resources',
+    'Tefitzco SIGNAL · MIT · runs entirely in your browser · your files never leave this page · no cookies, privacy-friendly visit counts',
+  'ui.footerPrivacy': 'Privacy',
   'ui.tab.time': 'Time',
   'ui.tab.spectrum': 'Spectrum',
   'ui.tab.spectrogram': 'Spectrogram',
@@ -286,7 +287,8 @@ const ro: Record<string, string> = {
   'ui.badFileType': 'Tip de fișier nesuportat. Folosește CSV, TXT sau WAV.',
   'ui.filterApplied': 'Filtru aplicat.',
   'ui.footer':
-    'Tefitzco SIGNAL · MIT · rulează complet în browser · fără tracking, fără cookie-uri, fără resurse externe',
+    'Tefitzco SIGNAL · MIT · rulează complet în browser · fișierele nu părăsesc pagina · fără cookie-uri, fără profilare',
+  'ui.footerPrivacy': 'Confidențialitate',
   'ui.tab.time': 'Timp',
   'ui.tab.spectrum': 'Spectru',
   'ui.tab.spectrogram': 'Spectrogramă',
