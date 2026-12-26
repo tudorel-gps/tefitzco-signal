@@ -5,6 +5,11 @@ and the project uses semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Cookieless visitor statistics (tefitzco-track) and a privacy page in English
+  and Romanian, linked from the footer.
+
 ### Fixed
 
 - The header links to Plot, Lab, Calc and Filters led to pages that do not

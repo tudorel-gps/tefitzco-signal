@@ -184,7 +184,7 @@ export class App {
     </section>
     <aside class="side" id="side"></aside>
   </main>
-  <footer class="footer" data-i18n="ui.footer"></footer>
+  <footer class="footer"><span data-i18n="ui.footer"></span> · <a href="./privacy.html" data-i18n="ui.footerPrivacy"></a></footer>
 </div>`;
   }
 

@@ -2,7 +2,7 @@
 
 **You analyse measured waveforms: load an oscilloscope capture or an audio file and get measurements, a spectrum and report-ready plots.**
 
-Free, open source and private: it runs entirely in your browser. No tracking, no cookies, no external resources, and your files never leave your machine.
+Free, open source and private: it runs entirely in your browser. No cookies, your files never leave your machine, and visits are counted without profiling (see [privacy](public/privacy.html)).
 
 Live version: **<https://tefitzco-signal.pages.dev>**
 
@@ -82,7 +82,7 @@ Requires Node 20+.
 
 ## Privacy
 
-Everything is computed in the browser, including the FFT, filtering and parsing of large files, which run in Web Workers. There is no backend, no analytics, no cookies and no external asset: the strict Content-Security-Policy in `public/_headers` allows only same-origin resources.
+Everything is computed in the browser, including the FFT, filtering and parsing of large files, which run in Web Workers. There is no backend, no cookies and no external asset: the strict Content-Security-Policy in `public/_headers` allows only same-origin resources, plus Tefitzco's cookieless tefitzco-track analytics from track.tefitzco.com.
 
 ## Role in the ecosystem
 

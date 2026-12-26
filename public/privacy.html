@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Tefitzco Signal</title>
+    <meta name="description" content="How Tefitzco Signal handles your data: everything runs in your browser, no cookies, only privacy-friendly visit counts." />
+    <link rel="stylesheet" href="./privacy.css" />
+    <script defer src="https://track.tefitzco.com/t.js" data-site="tefitzco-signal"></script>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Tefitzco Signal</a> · <a href="#ro" lang="ro">Română</a></p>
+
+      <section lang="en" aria-labelledby="en-title">
+        <h1 id="en-title">Privacy</h1>
+        <p class="lead">Tefitzco Signal runs in your browser and uses no cookies. We only count visits, without building a profile.</p>
+        <p>Everything you type, paste or open in the tool stays on your device and is never uploaded. The tool saves your preferences (such as language and theme) in your browser's local storage; you can clear them at any time in your browser settings.</p>
+
+        <h2>Website analytics</h2>
+        <p>To know whether anyone uses this site, we run our own privacy-friendly analytics, <strong>tefitzco-track</strong> (served from track.tefitzco.com on Vercel; data stored in our Supabase database in the EU). It sets <strong>no cookies</strong> and stores <strong>nothing on your device</strong> (no localStorage, no fingerprinting).</p>
+        <p>For each page view we record: the page path (without query string), the domain of the site that linked you here, campaign tags in the link (utm_source, utm_medium, utm_campaign), your country (worked out by our host from your IP address), device type (mobile, tablet or desktop), a rough screen-width bucket, how far you scroll (25/50/75/100%) and the domain of external links you click. We never record what you type, paste or open in the tool.</p>
+        <p><strong>Your IP address is never stored.</strong> To count unique visitors per day, we combine your IP address, browser user-agent and this site's name with a random value that changes every day, hash the result and keep only the hash. The daily random value is deleted the next day (short-lived database backups kept by our provider expire soon after), after which the hash can no longer be linked to anyone, and your visits on different days cannot be connected. We only look at totals (for example "120 visitors this week, 30% from search"). Raw events are deleted after 25 months.</p>
+        <p>If your browser sends <strong>Do Not Track</strong> or <strong>Global Privacy Control</strong>, nothing is recorded. Legal basis: our legitimate interest in measuring use of our own site (Art. 6(1)(f) GDPR). Because no cookies or identifiers are stored on your device and no cross-site or cross-day profile is built, we do not show a consent banner.</p>
+        <p>You can object to this measurement, or ask what we hold about you and have it erased, by writing to <a href="mailto:contact@tefitzco.com">contact@tefitzco.com</a>. In practice, once the day's random value is deleted we can no longer link any event to you.</p>
+        <p>The full Tefitzco privacy policy is at <a href="https://tefitzco.com/privacy/">tefitzco.com/privacy</a>. Questions? Write to <a href="mailto:contact@tefitzco.com">contact@tefitzco.com</a>.</p>
+      </section>
+
+      <section id="ro" lang="ro" aria-labelledby="ro-title">
+        <h1 id="ro-title">Confidențialitate</h1>
+        <p class="lead">Tefitzco Signal rulează în browser și nu folosește cookie-uri. Doar numărăm vizitele, fără să construim profiluri.</p>
+        <p>Tot ce scrieți, lipiți sau deschideți în instrument rămâne pe dispozitivul dumneavoastră și nu este încărcat nicăieri. Instrumentul salvează preferințele (de exemplu limba și tema) în memoria locală a browserului; le puteți șterge oricând din setările browserului.</p>
+
+        <h2>Statistici de vizitare</h2>
+        <p>Ca să știm dacă cineva folosește acest site, folosim propriul nostru sistem de statistici, care respectă confidențialitatea: <strong>tefitzco-track</strong> (servit de pe track.tefitzco.com, găzduit la Vercel; datele sunt stocate în baza noastră de date Supabase din UE). <strong>Nu setează cookie-uri</strong> și <strong>nu stochează nimic pe dispozitiv</strong> (fără localStorage, fără amprentare a browserului).</p>
+        <p>Pentru fiecare pagină vizualizată înregistrăm: calea paginii (fără parametrii din adresă), domeniul site-ului care v-a trimis aici, etichetele de campanie din link (utm_source, utm_medium, utm_campaign), țara (dedusă de furnizorul nostru de găzduire din adresa IP), tipul dispozitivului (telefon, tabletă sau desktop), o categorie aproximativă de lățime a ecranului, cât de mult derulați pagina (25/50/75/100%) și domeniul linkurilor externe pe care dați clic. Nu înregistrăm niciodată ce scrieți, lipiți sau deschideți în instrument.</p>
+        <p><strong>Adresa IP nu este stocată niciodată.</strong> Ca să numărăm vizitatorii unici pe zi, combinăm adresa IP, user-agent-ul browserului și numele acestui site cu o valoare aleatoare care se schimbă în fiecare zi, calculăm un hash și păstrăm doar hash-ul. Valoarea zilnică este ștearsă a doua zi (copiile de siguranță de scurtă durată ale furnizorului nostru expiră la scurt timp după aceea), după care hash-ul nu mai poate fi legat de nimeni, iar vizitele din zile diferite nu pot fi asociate. Ne uităm doar la totaluri (de exemplu „120 de vizitatori săptămâna aceasta, 30% din căutări”). Evenimentele brute sunt șterse după 25 de luni.</p>
+        <p>Dacă browserul trimite <strong>Do Not Track</strong> sau <strong>Global Privacy Control</strong>, nu se înregistrează nimic. Temei legal: interesul nostru legitim de a măsura folosirea propriului site (art. 6 alin. (1) lit. f) GDPR). Deoarece pe dispozitiv nu se stochează cookie-uri sau identificatori și nu se construiește niciun profil între site-uri sau între zile, nu afișăm un banner de consimțământ.</p>
+        <p>Vă puteți opune acestei măsurători sau puteți cere să aflați ce date avem despre dumneavoastră și să fie șterse, scriind la <a href="mailto:contact@tefitzco.com">contact@tefitzco.com</a>. În practică, după ștergerea valorii aleatoare a zilei nu mai putem lega niciun eveniment de dumneavoastră.</p>
+        <p>Politica completă de confidențialitate Tefitzco se află la <a href="https://tefitzco.com/privacy/">tefitzco.com/privacy</a>. Întrebări? Scrieți la <a href="mailto:contact@tefitzco.com">contact@tefitzco.com</a>.</p>
+      </section>
+    </main>
+  </body>
+</html>
